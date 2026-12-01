@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## App architecture
+- Keep public furniture pages in top-level TanStack routes and admin under the authenticated layout; RLS on separate roles is the authority for catalog edits and inquiry access.
+- Public catalog reads use server functions with a publishable client; inquiry writes use validated browser submissions with database constraints and private inspiration storage.
+- Generated catalog photography represents design inspiration, not the owner's actual sample products; identify it until verified product photos arrive.

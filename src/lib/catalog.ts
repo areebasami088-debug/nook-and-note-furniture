@@ -1,0 +1,10 @@
+import { queryOptions } from '@tanstack/react-query';
+import { getCatalog } from './catalog.functions';
+import type { Database } from '@/integrations/supabase/types';
+export type Product = Database['public']['Tables']['products']['Row'] & {displayImages:string[]};
+export type Category = Database['public']['Tables']['categories']['Row'];
+export type Settings = Database['public']['Tables']['shop_settings']['Row'];
+export const catalogOptions = queryOptions({queryKey:['catalog'],queryFn:()=>getCatalog(),staleTime:60_000});
+export function whatsappUrl(number:string,message:string){const digits=number.replace(/[\s()+-]/g,'');return /^\d{8,15}$/.test(digits)?`https://wa.me/${digits}?text=${encodeURIComponent(message.slice(0,3000))}`:null;}
+export function filterProducts(products:Product[],search:string,category:string){return products.filter(p=>(!category||p.category_id===category)&&`${p.name} ${p.description} ${p.material}`.toLowerCase().includes(search.toLowerCase().trim()));}
+export function pageHead(title:string,description:string){return {meta:[{title:`${title} | Custom Furniture`},{name:'description',content:description},{property:'og:title',content:title},{property:'og:description',content:description},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}]};}
