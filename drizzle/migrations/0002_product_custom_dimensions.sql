@@ -1,0 +1,10 @@
+ALTER TABLE public.products ADD COLUMN dimensions text NOT NULL DEFAULT 'Made to your measurements';
+INSERT INTO public.products(name,category_id,description,material,finish,colors,images,inspiration) VALUES
+('The Workspace Desk','office','A considered desk design for a comfortable and elegant workspace. Customize the dimensions and storage for your office.','Choose at consultation','Choose at consultation',ARRAY['Natural wood','Custom finish'],ARRAY['/__l5e/assets-v1/e5ded60b-4aeb-4922-a0b5-ff503131b107/office.webp'],true),
+('The Tailored Kitchen','kitchen','A cabinetry concept designed around your kitchen layout. Choose door styles, materials, measurements and finishing preferences.','Choose at consultation','Choose at consultation',ARRAY['Cream','Natural wood','Custom finish'],ARRAY['/__l5e/assets-v1/f2792516-5820-4442-a6a0-34b21f5890c5/kitchen.webp'],true),
+('The Classic Sofa','modern-classic','A classic seating inspiration with sculpted wooden details and soft upholstery. Create your own interpretation with your preferred fabric and finish.','Choose at consultation','Choose at consultation',ARRAY['Neutral','Custom color'],ARRAY['/__l5e/assets-v1/571adbf0-ce24-4baf-b554-d144e64166b2/classic.webp'],true);
+UPDATE public.categories SET image='/__l5e/assets-v1/e5ded60b-4aeb-4922-a0b5-ff503131b107/office.webp' WHERE id='office';
+UPDATE public.categories SET image='/__l5e/assets-v1/f2792516-5820-4442-a6a0-34b21f5890c5/kitchen.webp' WHERE id='kitchen';
+UPDATE public.categories SET image='/__l5e/assets-v1/571adbf0-ce24-4baf-b554-d144e64166b2/classic.webp' WHERE id='modern-classic';
+ALTER TABLE public.inquiries ADD CONSTRAINT inquiry_email_format CHECK(email ~ '^[^[:space:]@]+@[^[:space:]@]+\.[^[:space:]@]+$');
+ALTER TABLE public.inquiries ADD CONSTRAINT inquiry_product_name_length CHECK(length(product_name)<=150);

@@ -1,11 +1,59 @@
-import { describe,it,expect } from 'vitest';
-import { whatsappUrl,filterProducts,type Product } from '@/lib/catalog';
-import { inquirySchema } from '@/lib/inquiry';
-const sofa:Product={id:'sofa',name:'Curved Sofa',category_id:'sofas',description:'Cream fabric seating',material:'Fabric',finish:'Ivory',colors:[],images:[],displayImages:[],price:'Contact for Price',featured:true,inspiration:true,created_at:null};
-describe('Furniture inquiry and browsing rules',()=>{
- it('never invents a WhatsApp destination when no number is confirmed',()=>{expect(whatsappUrl('','Coffee table inquiry')).toBeNull();});
- it('encodes product inquiry text for a confirmed WhatsApp number',()=>{expect(whatsappUrl('+92 300 1234567','Sofa & table')).toBe('https://wa.me/923001234567?text=Sofa%20%26%20table');});
- it('filters by product category and search together',()=>{expect(filterProducts([sofa],'cream','sofas')).toEqual([sofa]);expect(filterProducts([sofa],'cream','dining')).toEqual([]);});
- it('accepts custom inquiries with inspiration pictures',()=>{expect(inquirySchema.safeParse({name:'Customer',email:'customer@example.com',phone:'',message:'Please make a table 120 cm long.',kind:'custom',product_name:'',attachments:['inquiries/photo.jpg']}).success).toBe(true);});
- it('rejects an empty customer requirement',()=>{expect(inquirySchema.safeParse({name:'Customer',email:'customer@example.com',phone:'',message:' ',kind:'custom',product_name:'',attachments:[]}).success).toBe(false);});
+import { describe, it, expect } from "vitest";
+import { whatsappUrl, filterProducts, type Product } from "@/lib/catalog";
+import { inquirySchema } from "@/lib/inquiry";
+const sofa: Product = {
+  id: "sofa",
+  name: "Curved Sofa",
+  category_id: "sofas",
+  description: "Cream fabric seating",
+  material: "Fabric",
+  finish: "Ivory",
+  colors: [],
+  images: [],
+  displayImages: [],
+  price: "Contact for Price",
+  featured: true,
+  inspiration: true,
+  created_at: null,
+  dimensions: "Made to your measurements",
+};
+describe("Furniture inquiry and browsing rules", () => {
+  it("never invents a WhatsApp destination when no number is confirmed", () => {
+    expect(whatsappUrl("", "Coffee table inquiry")).toBeNull();
+  });
+  it("encodes product inquiry text for a confirmed WhatsApp number", () => {
+    expect(whatsappUrl("+92 300 1234567", "Sofa & table")).toBe(
+      "https://wa.me/923001234567?text=Sofa%20%26%20table",
+    );
+  });
+  it("filters by product category and search together", () => {
+    expect(filterProducts([sofa], "cream", "sofas")).toEqual([sofa]);
+    expect(filterProducts([sofa], "cream", "dining")).toEqual([]);
+  });
+  it("accepts custom inquiries with inspiration pictures", () => {
+    expect(
+      inquirySchema.safeParse({
+        name: "Customer",
+        email: "customer@example.com",
+        phone: "",
+        message: "Please make a table 120 cm long.",
+        kind: "custom",
+        product_name: "",
+        attachments: ["inquiries/photo.jpg"],
+      }).success,
+    ).toBe(true);
+  });
+  it("rejects an empty customer requirement", () => {
+    expect(
+      inquirySchema.safeParse({
+        name: "Customer",
+        email: "customer@example.com",
+        phone: "",
+        message: " ",
+        kind: "custom",
+        product_name: "",
+        attachments: [],
+      }).success,
+    ).toBe(false);
+  });
 });

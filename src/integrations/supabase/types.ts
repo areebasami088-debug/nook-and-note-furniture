@@ -82,6 +82,7 @@ export type Database = {
           colors: string[]
           created_at: string | null
           description: string
+          dimensions: string
           featured: boolean
           finish: string
           id: string
@@ -97,6 +98,7 @@ export type Database = {
           colors?: string[]
           created_at?: string | null
           description?: string
+          dimensions?: string
           featured?: boolean
           finish?: string
           id?: string
@@ -111,6 +113,7 @@ export type Database = {
           colors?: string[]
           created_at?: string | null
           description?: string
+          dimensions?: string
           featured?: boolean
           finish?: string
           id?: string
