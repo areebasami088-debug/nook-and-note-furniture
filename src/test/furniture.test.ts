@@ -30,6 +30,13 @@ describe("Furniture inquiry and browsing rules", () => {
     expect(filterProducts([sofa], "cream", "sofas")).toEqual([sofa]);
     expect(filterProducts([sofa], "cream", "dining")).toEqual([]);
   });
+  it("includes custom designs across furniture categories", () => {
+    expect(filterProducts([sofa], "", "custom")).toEqual([sofa]);
+  });
+  it("includes beds in the bedroom collection", () => {
+    const bed = { ...sofa, category_id: "beds" };
+    expect(filterProducts([bed], "", "bedroom")).toEqual([bed]);
+  });
   it("accepts custom inquiries with inspiration pictures", () => {
     expect(
       inquirySchema.safeParse({

@@ -213,7 +213,7 @@ export function PageHeading({
 }
 export function HomePage() {
   const { data } = useSuspenseQuery(catalogOptions);
-  const featured = data.products.filter((p) => p.featured).slice(0, 3);
+  const featured = data.products.filter((p) => p.featured).sort((a,b)=>Number(a.inspiration)-Number(b.inspiration)).slice(0, 3);
   const categoryIds = ["sofas", "coffee-tables", "beds", "dining"];
   return (
     <StoreShell>
@@ -341,8 +341,8 @@ export function HomePage() {
             ))}
           </div>
           <p className="inspiration-note">
-            Design inspiration shown with AI-created imagery. Actual product photos and
-            specifications will be added when confirmed.
+            Original sample photographs are shown alongside clearly labeled AI-created design inspiration.
+            Confirm materials, measurements and finishing when requesting a quote.
           </p>
         </div>
       </section>
