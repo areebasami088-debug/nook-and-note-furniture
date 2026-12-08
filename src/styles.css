@@ -26,32 +26,30 @@
   --color-ink: var(--ink);
   --color-ivory: var(--ivory);
   --color-gold: var(--gold);
-  --color-whatsapp: var(--whatsapp);
+  --color-inverse: var(--inverse);
+  --color-heading: var(--heading);
   --radius-md: 2px;
   --radius-lg: 4px;
 }
 :root {
-  --background: oklch(0.988 0.005 88);
-  --foreground: oklch(0.23 0.006 75);
-  --primary: oklch(0.68 0.092 77);
-  --primary-foreground: oklch(0.99 0.003 80);
-  --secondary: oklch(0.95 0.013 80);
-  --muted: oklch(0.955 0.009 80);
-  --muted-foreground: oklch(0.51 0.014 75);
-  --accent: oklch(0.93 0.025 80);
-  --border: oklch(0.88 0.012 80);
-  --ink: oklch(0.19 0.005 75);
-  --ivory: oklch(0.985 0.009 88);
-  --gold: oklch(0.74 0.1 78);
-  --whatsapp: oklch(0.61 0.16 151);
-  --destructive: oklch(0.56 0.2 25);
+  --ink: oklch(0.2675473347 0.0478713042 258.6856811);
+  --gold: oklch(0.8188019419 0.0572387185 82.8680936);
+  --inverse: oklch(1 0 0);
+  --ivory: oklch(0.9732972718 0.0069625473 88.6422632);
+  --background: var(--inverse);
+  --foreground: oklch(0.3167071372 0.0076388249 264.4591714);
+  --heading: var(--ink);
+  --primary: var(--gold);
+  --primary-foreground: var(--ink);
+  --secondary: var(--ivory);
+  --muted: var(--ivory);
+  --muted-foreground: var(--foreground);
+  --accent: var(--ivory);
+  --border: color-mix(in oklab, var(--gold) 45%, var(--inverse));
+  --destructive: var(--ink);
+  --destructive-foreground: var(--inverse);
+  --shadow-product: 0 3px 12px color-mix(in oklab, var(--ink) 5%, transparent);
   --radius: 4px;
-  --hero-shade: linear-gradient(
-    90deg,
-    oklch(0.12 0.004 70 / 0.8),
-    oklch(0.12 0.004 70 / 0.2) 62%,
-    transparent
-  );
 }
 * {
   border-color: var(--border);
@@ -76,6 +74,7 @@ h2,
 h3 {
   font-family: var(--font-display);
   font-weight: 500;
+  color: var(--heading);
 }
 a {
   text-decoration: none;
@@ -129,7 +128,7 @@ select:focus {
   font-size: 10px;
   text-transform: uppercase;
   letter-spacing: 2.5px;
-  color: var(--primary);
+  color: var(--heading);
   font-weight: 600;
 }
 .section {
@@ -155,8 +154,8 @@ select:focus {
   margin-bottom: 12px;
 }
 .topbar {
-  background: var(--ink);
-  color: var(--ivory);
+  background: var(--ivory);
+  color: var(--ink);
   text-align: center;
   font-size: 10px;
   padding: 10px;
@@ -164,8 +163,9 @@ select:focus {
 }
 .site-header {
   height: 86px;
-  border-bottom: 1px solid var(--border);
-  background: var(--background);
+  border-bottom: 1px solid var(--gold);
+  background: var(--ink);
+  color: var(--inverse);
   position: relative;
   z-index: 20;
 }
@@ -180,7 +180,7 @@ select:focus {
   display: flex;
   gap: 11px;
   align-items: center;
-  color: var(--foreground);
+  color: inherit;
 }
 .brand-symbol {
   height: 35px;
@@ -213,6 +213,16 @@ select:focus {
   color: var(--primary);
   border-bottom: 1px solid var(--primary);
 }
+.nav a:hover,
+.mobile-menu a:hover,
+.mobile-menu a.active {
+  color: var(--gold);
+}
+.header-tools a:hover,
+.header-tools button:hover {
+  background: var(--gold);
+  color: var(--ink);
+}
 .header-tools {
   display: flex;
   gap: 8px;
@@ -221,19 +231,13 @@ select:focus {
 .hero {
   position: relative;
   height: 590px;
-  color: var(--ivory);
+  color: var(--inverse);
   overflow: hidden;
 }
 .hero > img {
   position: absolute;
   height: 100%;
   object-position: center;
-}
-.hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--hero-shade);
 }
 .hero-inner {
   position: relative;
@@ -258,6 +262,7 @@ select:focus {
   background: var(--gold);
 }
 .hero h1 {
+  color: var(--inverse);
   font-size: 66px;
   line-height: 1.05;
   max-width: 590px;
@@ -269,8 +274,7 @@ select:focus {
 .hero p {
   font-size: 12px;
   margin-top: 22px;
-  color: var(--ivory);
-  opacity: 0.85;
+  color: var(--inverse);
 }
 .hero-actions {
   display: flex;
@@ -295,7 +299,7 @@ select:focus {
 .hero-pagination i {
   width: 20px;
   height: 2px;
-  background: var(--ivory);
+  background: var(--inverse);
   opacity: 0.45;
 }
 .hero-pagination i:first-child {
@@ -376,6 +380,8 @@ select:focus {
   display: block;
   background: var(--muted);
   overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-product);
 }
 .product-photo img {
   aspect-ratio: 1.24;
@@ -409,8 +415,8 @@ select:focus {
   margin-top: 6px;
 }
 .craft-band {
-  background: var(--ink);
-  color: var(--ivory);
+  background: var(--ivory);
+  color: var(--foreground);
   display: grid;
   grid-template-columns: 1fr 1fr;
 }
@@ -429,13 +435,12 @@ select:focus {
 .craft-copy p {
   font-size: 12px;
   line-height: 1.9;
-  opacity: 0.7;
   margin: 20px 0 26px;
 }
 .craft-features {
   display: flex;
   gap: 22px;
-  color: var(--gold);
+  color: var(--ink);
   font-size: 10px;
   margin-bottom: 30px;
 }
@@ -485,11 +490,11 @@ select:focus {
 }
 .footer {
   background: var(--ink);
-  color: var(--ivory);
+  color: var(--inverse);
   padding: 52px 0 22px;
 }
 .footer .wordmark {
-  color: var(--ivory);
+  color: var(--inverse);
 }
 .footer-grid {
   display: grid;
@@ -497,6 +502,7 @@ select:focus {
   gap: 50px;
 }
 .footer h4 {
+  color: var(--gold);
   font-weight: 500;
   font-size: 11px;
   margin: 0 0 19px;
@@ -505,21 +511,22 @@ select:focus {
 .footer a:not(.wordmark) {
   font-size: 10px;
   line-height: 2;
-  color: var(--ivory);
-  opacity: 0.6;
+  color: var(--inverse);
 }
 .footer-links {
   display: grid;
   gap: 5px;
 }
+.footer a:not(.wordmark):hover {
+  color: var(--gold);
+}
 .footer-bottom {
   margin-top: 42px;
   padding-top: 20px;
-  border-top: 1px solid color-mix(in oklab, var(--ivory) 15%, transparent);
+  border-top: 1px solid color-mix(in oklab, var(--gold) 35%, transparent);
   display: flex;
   justify-content: space-between;
   font-size: 9px;
-  opacity: 0.6;
 }
 .whatsapp-float {
   position: fixed;
@@ -657,7 +664,7 @@ select:focus {
 }
 .detail-copy .price {
   font-size: 17px;
-  color: var(--primary);
+  color: var(--ink);
   margin-bottom: 25px;
 }
 .detail-specs {
@@ -848,9 +855,9 @@ select:focus {
     top: 72px;
     left: 0;
     right: 0;
-    background: var(--background);
+    background: var(--ink);
     padding: 18px 22px;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--gold);
     gap: 18px;
   }
   .mobile-menu a {

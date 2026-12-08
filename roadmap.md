@@ -6,3 +6,4 @@
 - [ ] Enable owner admin role and verify management end-to-end (waiting for administrator email; test-account access declined)
 - [x] Extract confirmed business identity from complete shop advertisement and display MI Furniture contact details
 - [x] Add supplied sam 5 and sam 6 actual sample product images
+- [x] Apply the final official colour theme across all pages while preserving photos and functionality

@@ -89,7 +89,7 @@ export function StoreShell({ children }: { children: ReactNode }) {
                 <Search size={18} />
               </Link>
             </Button>
-            <Button asChild variant="outline" className="desktop-only h-9 text-[10px]">
+            <Button asChild className="desktop-only h-9 text-[10px]">
               <Link to="/custom-furniture">
                 Get a quote
                 <ArrowUpRight size={14} />
@@ -109,7 +109,7 @@ export function StoreShell({ children }: { children: ReactNode }) {
         {menu && (
           <nav className="mobile-menu">
             {links.map((l) => (
-              <Link key={l.to} to={l.to} onClick={() => setMenu(false)}>
+              <Link key={l.to} to={l.to} className={location.pathname === l.to ? "active" : ""} onClick={() => setMenu(false)}>
                 {l.label}
               </Link>
             ))}
