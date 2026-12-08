@@ -4,5 +4,5 @@
 - [x] Secure admin screens for products, categories, business details and inquiries
 - [x] Validate browsing, photo inquiries, signed-out admin protection and mobile layouts
 - [ ] Enable owner admin role and verify management end-to-end (waiting for administrator email; test-account access declined)
-- [ ] Extract confirmed business identity from complete shop advertisement (waiting for uncropped image)
+- [x] Extract confirmed business identity from complete shop advertisement and display MI Furniture contact details
 - [x] Add supplied sam 5 and sam 6 actual sample product images

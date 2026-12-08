@@ -30,9 +30,9 @@ export function filterProducts(products: Product[], search: string, category: st
 export function pageHead(title: string, description: string) {
   return {
     meta: [
-      { title: `${title} | Custom Furniture` },
+      { title: `${title} | MI Furniture` },
       { name: "description", content: description },
-      { property: "og:title", content: title },
+      { property: "og:title", content: `${title} | MI Furniture` },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

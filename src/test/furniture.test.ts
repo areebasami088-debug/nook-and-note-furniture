@@ -26,6 +26,11 @@ describe("Furniture inquiry and browsing rules", () => {
       "https://wa.me/923001234567?text=Sofa%20%26%20table",
     );
   });
+  it("routes inquiries to MI Furniture's confirmed Pakistan WhatsApp number", () => {
+    expect(whatsappUrl("+92 315 2438483", "Furniture inquiry")).toBe(
+      "https://wa.me/923152438483?text=Furniture%20inquiry",
+    );
+  });
   it("filters by product category and search together", () => {
     expect(filterProducts([sofa], "cream", "sofas")).toEqual([sofa]);
     expect(filterProducts([sofa], "cream", "dining")).toEqual([]);

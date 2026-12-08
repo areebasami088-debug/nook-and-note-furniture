@@ -5,8 +5,8 @@ export const Route = createFileRoute("/")({
   loader: ({ context }) => context.queryClient.ensureQueryData(catalogOptions),
   head: () =>
     pageHead(
-      "Beautiful Furniture, Crafted for Your Space",
-      "Explore premium furniture collections and made-to-measure designs for your home, office and commercial space.",
+      "Furniture Showroom in Liaquatabad, Karachi",
+      "Visit MI Furniture in Liaquatabad Block 4, Karachi for bedroom sets, center tables, kitchen cabinets, wardrobes and custom furniture. Call 0315 2438483.",
     ),
   component: HomePage,
 });
