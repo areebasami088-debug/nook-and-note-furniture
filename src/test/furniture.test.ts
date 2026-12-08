@@ -42,6 +42,23 @@ describe("Furniture inquiry and browsing rules", () => {
     const bed = { ...sofa, category_id: "beds" };
     expect(filterProducts([bed], "", "bedroom")).toEqual([bed]);
   });
+  it("keeps black, white and natural wood furniture independently browsable", () => {
+    const black = { ...sofa, id: "black", colors: ["Black", "Golden"] };
+    const white = { ...sofa, id: "white", colors: ["White", "Golden"] };
+    const wood = { ...sofa, id: "wood", colors: ["Natural Wood", "Black"] };
+    const products = [black, white, wood];
+    expect(filterProducts(products, "", "", "Black")).toEqual([black, wood]);
+    expect(filterProducts(products, "", "", "White")).toEqual([white]);
+    expect(filterProducts(products, "", "", "Natural Wood")).toEqual([wood]);
+    expect(filterProducts(products, "", "")).toEqual(products);
+  });
+  it("searches glossy and matte finishes without changing product images", () => {
+    const glossy = { ...sofa, finish: "Glossy", images: ["original-black.jpg"] };
+    const matte = { ...sofa, finish: "Matte", images: ["original-white.jpg"] };
+    expect(filterProducts([glossy, matte], "glossy", "")).toEqual([glossy]);
+    expect(filterProducts([glossy, matte], "matte", "")).toEqual([matte]);
+    expect(glossy.images).toEqual(["original-black.jpg"]);
+  });
   it("accepts custom inquiries with inspiration pictures", () => {
     expect(
       inquirySchema.safeParse({

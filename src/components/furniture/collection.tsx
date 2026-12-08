@@ -9,8 +9,10 @@ export function CollectionPage({ category = "" }: { category?: string }) {
   const { data } = useSuspenseQuery(catalogOptions);
   const [search, setSearch] = useState("");
   const [sort, setSort] = useState("featured");
+  const [color, setColor] = useState("");
   const current = data.categories.find((c) => c.id === category);
-  const products = filterProducts(data.products, search, category).sort((a, b) =>
+  const colors = [...new Set(filterProducts(data.products, "", category).flatMap((p) => p.colors))].sort((a, b) => a.localeCompare(b));
+  const products = filterProducts(data.products, search, category, color).sort((a, b) =>
     sort === "name" ? a.name.localeCompare(b.name) : Number(b.featured) - Number(a.featured),
   );
   return (
@@ -51,6 +53,15 @@ export function CollectionPage({ category = "" }: { category?: string }) {
                   onChange={(e) => setSearch(e.target.value)}
                 />
               </label>
+              <select
+                aria-label="Furniture colour"
+                value={color}
+                onChange={(e) => setColor(e.target.value)}
+                className="max-w-40 text-xs"
+              >
+                <option value="">All colours</option>
+                {colors.map((value) => <option key={value} value={value}>{value}</option>)}
+              </select>
               <span className="text-[11px] text-muted-foreground">{products.length} pieces</span>
               <select
                 aria-label="Sort products"
@@ -79,7 +90,7 @@ export function CollectionPage({ category = "" }: { category?: string }) {
                 <h2>{search ? "No matching furniture" : "Made around your ideas."}</h2>
                 <p>
                   {search
-                    ? "Try a different name or collection."
+                    ? "Try a different name, colour or collection."
                     : "Share your requirements for this collection and we’ll discuss a custom design."}
                 </p>
                 <Button asChild className="mt-6" size="lg">

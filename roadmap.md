@@ -7,3 +7,5 @@
 - [x] Extract confirmed business identity from complete shop advertisement and display MI Furniture contact details
 - [x] Add supplied sam 5 and sam 6 actual sample product images
 - [x] Apply the final official colour theme across all pages while preserving photos and functionality
+
+- [ ] Expand furniture colour variety with supplied photographs and colour/finish browsing while preserving the official interface theme

@@ -15,14 +15,15 @@ export function whatsappUrl(number: string, message: string) {
     ? `https://wa.me/${digits}?text=${encodeURIComponent(message.slice(0, 3000))}`
     : null;
 }
-export function filterProducts(products: Product[], search: string, category: string) {
+export function filterProducts(products: Product[], search: string, category: string, color = "") {
   return products.filter(
     (p) =>
       (!category ||
         category === "custom" ||
         p.category_id === category ||
         (category === "bedroom" && p.category_id === "beds")) &&
-      `${p.name} ${p.description} ${p.material}`
+      (!color || p.colors.some((value) => value.toLowerCase() === color.toLowerCase())) &&
+      `${p.name} ${p.description} ${p.material} ${p.finish} ${p.colors.join(" ")}`
         .toLowerCase()
         .includes(search.toLowerCase().trim()),
   );

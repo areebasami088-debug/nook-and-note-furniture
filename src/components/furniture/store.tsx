@@ -182,6 +182,7 @@ export function ProductCard({ product }: { product: Product }) {
             <h3>{product.name}</h3>
           </Link>
           <p>{product.price}</p>
+          {product.colors.length > 0 && <p>{product.colors.filter((color) => !color.toLowerCase().startsWith("custom")).join(" · ")}</p>}
         </div>
         <Button asChild variant="ghost" size="icon">
           <Link to="/products/$id" params={{ id: product.id }} aria-label={`View ${product.name}`}>
@@ -213,7 +214,7 @@ export function PageHeading({
 }
 export function HomePage() {
   const { data } = useSuspenseQuery(catalogOptions);
-  const featured = data.products.filter((p) => p.featured).sort((a,b)=>Number(a.inspiration)-Number(b.inspiration)).slice(0, 3);
+  const featured = data.products.filter((p) => p.featured).sort((a,b)=>Number(a.inspiration)-Number(b.inspiration)).slice(0, 6);
   const categoryIds = ["sofas", "coffee-tables", "beds", "dining"];
   return (
     <StoreShell>
