@@ -173,7 +173,11 @@ export function ProductCard({ product }: { product: Product }) {
   return (
     <article>
       <Link to="/products/$id" params={{ id: product.id }} className="product-photo">
-        <img src={product.displayImages[0] || hero.url} alt={product.name} loading="lazy" />
+        {product.displayImages[0] ? (
+          <img src={product.displayImages[0]} alt={product.name} loading="lazy" />
+        ) : (
+          <div className="aspect-[1.24]" aria-hidden="true" />
+        )}
         {product.inspiration && <span className="product-tag">DESIGN INSPIRATION</span>}
       </Link>
       <div className="product-info">

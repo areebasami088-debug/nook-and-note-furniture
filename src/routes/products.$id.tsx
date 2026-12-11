@@ -28,6 +28,7 @@ function ProductPage() {
   const [active, setActive] = useState(0);
   const [open, setOpen] = useState(false);
   if (!p) return null;
+  const image = p.displayImages[active] ?? p.displayImages[0];
   return (
     <StoreShell>
       <section className="section">
@@ -41,20 +42,22 @@ function ProductPage() {
           <div className="detail-grid">
             <div>
               <div className="relative">
-                <img
-                  className="detail-image"
-                  src={p.displayImages[active] ?? p.displayImages[0]}
-                  alt={p.name}
-                />
-                <Button
-                  className="absolute bottom-4 right-4"
-                  variant="outline"
-                  size="icon"
-                  aria-label="Enlarge product image"
-                  onClick={() => setOpen(true)}
-                >
-                  <Maximize2 />
-                </Button>
+                {image ? (
+                  <img className="detail-image" src={image} alt={p.name} />
+                ) : (
+                  <div className="detail-image" aria-hidden="true" />
+                )}
+                {image && (
+                  <Button
+                    className="absolute bottom-4 right-4"
+                    variant="outline"
+                    size="icon"
+                    aria-label="Enlarge product image"
+                    onClick={() => setOpen(true)}
+                  >
+                    <Maximize2 />
+                  </Button>
+                )}
               </div>
               <div className="thumbnails">
                 {p.displayImages.map((image, i) => (
@@ -112,7 +115,7 @@ function ProductPage() {
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="gallery-dialog">
           <DialogTitle>{p.name}</DialogTitle>
-          <img src={p.displayImages[active] ?? p.displayImages[0]} alt={p.name} />
+          {image && <img src={image} alt={p.name} />}
         </DialogContent>
       </Dialog>
     </StoreShell>

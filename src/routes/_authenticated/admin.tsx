@@ -251,7 +251,11 @@ function AdminPage() {
               <div className="admin-list mt-5">
                 {data.products.map((p) => (
                   <div className="admin-row" key={p.id}>
-                    <img src={p.displayImages[0]} alt={p.name} />
+                    {p.displayImages[0] ? (
+                      <img src={p.displayImages[0]} alt={p.name} />
+                    ) : (
+                      <span className="w-[75px] h-[60px] shrink-0" aria-hidden="true" />
+                    )}
                     <div>
                       <h3>{p.name}</h3>
                       <p>{p.price}</p>
