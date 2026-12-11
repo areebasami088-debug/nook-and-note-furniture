@@ -1,7 +1,9 @@
 import { useState, type FormEvent } from "react";
+import { useServerFn } from "@tanstack/react-start";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { inquirySchema } from "@/lib/inquiry";
+import { prepareInspirationUpload } from "@/lib/inquiry.functions";
 import { CheckCircle2, Send, Upload, X } from "lucide-react";
 import { toast } from "sonner";
 export function InquiryForm({
@@ -14,6 +16,7 @@ export function InquiryForm({
   const [files, setFiles] = useState<File[]>([]);
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(false);
+  const prepareUpload = useServerFn(prepareInspirationUpload);
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
@@ -35,10 +38,14 @@ export function InquiryForm({
     const uploaded: string[] = [];
     try {
       for (const file of files) {
-        const path = `inquiries/${crypto.randomUUID()}.${file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg"}`;
-        const { error } = await supabase.storage.from("inspiration-images").upload(path, file);
+        const upload = await prepareUpload({
+          data: { name: file.name, type: file.type, size: file.size },
+        });
+        const { error } = await supabase.storage
+          .from("inspiration-images")
+          .uploadToSignedUrl(upload.path, upload.token, file);
         if (error) throw error;
-        uploaded.push(path);
+        uploaded.push(upload.path);
       }
       const { error } = await supabase
         .from("inquiries")

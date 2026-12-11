@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { whatsappUrl, filterProducts, type Product } from "@/lib/catalog";
-import { inquirySchema } from "@/lib/inquiry";
+import { inquirySchema, inspirationUploadSchema } from "@/lib/inquiry";
 const sofa: Product = {
   id: "sofa",
   name: "Curved Sofa",
@@ -71,6 +71,14 @@ describe("Furniture inquiry and browsing rules", () => {
         attachments: ["inquiries/photo.jpg"],
       }).success,
     ).toBe(true);
+  });
+  it("accepts only supported inspiration images no larger than 5 MB", () => {
+    const image = { name: "room.jpg", type: "image/jpeg", size: 5 * 1024 * 1024 };
+    expect(inspirationUploadSchema.safeParse(image).success).toBe(true);
+    expect(inspirationUploadSchema.safeParse({ ...image, size: image.size + 1 }).success).toBe(
+      false,
+    );
+    expect(inspirationUploadSchema.safeParse({ ...image, type: "image/gif" }).success).toBe(false);
   });
   it("rejects an empty customer requirement", () => {
     expect(

@@ -24,13 +24,17 @@ export const getCatalog = createServerFn({ method: "GET" }).handler(async () => 
   ]);
   if (p.error || c.error || s.error)
     throw new Error("The collection could not be loaded. Please try again.");
+  // Only image paths already published in the public catalog receive a signed URL.
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const products = await Promise.all(
     (p.data ?? []).map(async (product) => ({
       ...product,
       displayImages: await Promise.all(
         product.images.map(async (image) => {
           if (image.startsWith("/") || image.startsWith("https://")) return image;
-          const signed = await client.storage.from("furniture-images").createSignedUrl(image, 3600);
+          const signed = await supabaseAdmin.storage
+            .from("furniture-images")
+            .createSignedUrl(image, 3600);
           return signed.data?.signedUrl.replace(url, import.meta.env["VITE_SUPABASE_URL"]) ?? "";
         }),
       ),
