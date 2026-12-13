@@ -34,6 +34,8 @@
 :root {
   --ink: oklch(0.2675473347 0.0478713042 258.6856811);
   --gold: oklch(0.8188019419 0.0572387185 82.8680936);
+  --hero-gold: oklch(0.8643474118 0.0612256072 84.95365654);
+  --hero-overlay: linear-gradient(90deg, color-mix(in srgb, var(--ink) 78%, transparent) 0%, color-mix(in srgb, var(--ink) 58%, transparent) 32%, color-mix(in srgb, var(--ink) 18%, transparent) 65%, transparent 100%);
   --inverse: oklch(1 0 0);
   --ivory: oklch(0.9732972718 0.0069625473 88.6422632);
   --background: var(--inverse);
@@ -239,6 +241,14 @@ select:focus {
   height: 100%;
   object-position: center;
 }
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--hero-overlay);
+  pointer-events: none;
+}
 .hero-inner {
   position: relative;
   z-index: 1;
@@ -249,7 +259,7 @@ select:focus {
   align-items: start;
 }
 .hero .eyebrow {
-  color: var(--gold);
+  color: var(--inverse);
   margin-bottom: 25px;
   display: flex;
   align-items: center;
@@ -259,16 +269,22 @@ select:focus {
   content: "";
   width: 34px;
   height: 1px;
-  background: var(--gold);
+  background: var(--inverse);
 }
 .hero h1 {
   color: var(--inverse);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-style: normal;
   font-size: 66px;
   line-height: 1.05;
   max-width: 590px;
 }
 .hero h1 em {
-  color: var(--gold);
+  color: var(--hero-gold);
+  font-family: inherit;
+  font-size: inherit;
+  font-style: italic;
   font-weight: 400;
 }
 .hero p {
