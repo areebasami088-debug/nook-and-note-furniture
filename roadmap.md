@@ -10,3 +10,4 @@
 
 - [x] Expand furniture colour variety with supplied photographs and colour/finish browsing while preserving the official interface theme
 - [x] Match hero serif/italic typography and left-side navy overlay to the supplied reference while following the specified white tagline and preserving the photo, buttons and other sections
+- [ ] Generate labeled AI inspiration imagery and add entries plus Dressing Tables and Accent Chairs so every category has six unique images; preserve existing products and design (waiting for generation budget approval)
