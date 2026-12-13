@@ -21,6 +21,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { catalogOptions, whatsappUrl, type Product } from "@/lib/catalog";
 import hero from "@/assets/living-room.webp.asset.json";
+import homeHero from "@/assets/mi-furniture-living-room.webp.asset.json";
 import craft from "@/assets/craft.webp.asset.json";
 export { hero, craft };
 export function WhatsAppButton({
@@ -224,8 +225,10 @@ export function HomePage() {
     <StoreShell>
       <section className="hero">
         <img
-          src={hero.url}
-          alt="Luxury cream sofa and oval coffee table in a contemporary living room"
+          src={homeHero.url}
+          alt="Blue sectional sofa, colourful armchairs and round coffee tables in an elegant living room"
+          width={1344}
+          height={756}
           fetchPriority="high"
         />
         <div className="wrap hero-inner">
